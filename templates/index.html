@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center">
+                <h1 class="mb-4">IP Tracker System</h1>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Chào mừng bạn đến với hệ thống!</h5>
+                        <p class="card-text">
+                            Địa chỉ IP của bạn đã được lưu vào hệ thống.
+                        </p>
+                        <div class="alert alert-info">
+                            <strong>IP của bạn:</strong> {{ request.headers.get('X-Forwarded-For', request.remote_addr) }}
+                        </div>
+                        <p class="text-muted mt-3">
+                            <small>Thời gian truy cập: {{ datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S') }}</small>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <a href="/login" class="btn btn-primary">Đăng nhập Admin</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

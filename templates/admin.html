@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">IP Tracker Admin</a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">Xin chào, {{ current_user.username }}</span>
+                <a class="nav-link" href="{{ url_for('logout') }}">Đăng xuất</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h2>Dashboard Quản trị</h2>
+        
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card text-white bg-primary">
+                    <div class="card-body">
+                        <h5 class="card-title">Tổng lượt truy cập</h5>
+                        <h2 class="card-text">{{ total_visitors }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-success">
+                    <div class="card-body">
+                        <h5 class="card-title">IP duy nhất</h5>
+                        <h2 class="card-text">{{ unique_ips }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-info">
+                    <div class="card-body">
+                        <h5 class="card-title">Thời gian hiện tại</h5>
+                        <h6 class="card-text">{{ datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S') }}</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visitors Table -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Lịch sử truy cập</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped" id="visitorsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>IP Address</th>
+                                <th>Thời gian</th>
+                                <th>User Agent</th>
+                                <th>Quốc gia</th>
+                                <th>Thành phố</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for visitor in visitors %}
+                            <tr>
+                                <td>{{ visitor.id }}</td>
+                                <td>{{ visitor.ip_address }}</td>
+                                <td>{{ visitor.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                                <td><small>{{ visitor.user_agent[:100] }}...</small></td>
+                                <td>{{ visitor.country or 'N/A' }}</td>
+                                <td>{{ visitor.city or 'N/A' }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#visitorsTable').DataTable({
+                order: [[2, 'desc']],
+                pageLength: 25
+            });
+        });
+    </script>
+</body>
+</html>
